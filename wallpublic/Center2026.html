@@ -173,30 +173,52 @@ var imagen = document.getElementById("rbcloud_cover15531");
 var overlay = document.getElementById("overlay");
 var sound = false;
 
+// URL del stream para recargarla
+var streamUrl = "https://c11.radioboss.fm:18071/stream";
+
 imagen.addEventListener("click", function() {
   if (!sound) {
-    audio.play();
-    imagen.src = "https://c11.radioboss.fm/w/artwork/71.png"; // Cambia la imagen a una imagen de pausa
-    imagen.setAttribute("id", "rbcloud_cover15531");
-    imagen.setAttribute("width", "650px");
-    imagen.setAttribute("height", "auto");
-  
-    imagen.classList.add("rotate"); // Agrega la clase 'rotate' para la animación de rotación
-    overlay.classList.add("active"); // Mostrar la capa oculta
+    // --- ACCIÓN: REPRODUCIR ---
+    
+    // 1. Forzar recarga del stream para obtener el tiempo real
+    audio.src = streamUrl; 
+    
+    // 2. Reproducir
+    var playPromise = audio.play();
+    
+    if (playPromise !== undefined) {
+      playPromise.then(_ => {
+        // Éxito al reproducir
+      })
+      .catch(error => {
+        console.log("Error al reproducir: ", error);
+      });
+    }
+
+    // Actualizar interfaz visual
+    imagen.src = "https://c11.radioboss.fm/w/artwork/71.png"; 
+    imagen.classList.add("rotate"); 
+    overlay.classList.add("active"); 
     sound = true;
+
   } else {
+    // --- ACCIÓN: PAUSA ---
+    
     audio.pause();
-    audio.src = audio.src;
-    imagen.src = "https://c11.radioboss.fm/w/artwork/71.png"; // Cambia la imagen a una imagen de reproducción
-    imagen.setAttribute("id", "imagen-reproduccion"); // Agrega el id "imagen-reproduccion" a la imagen
-    imagen.setAttribute("id", "rbcloud_cover15531");
-    imagen.setAttribute("width", "650px");
-    imagen.setAttribute("height", "auto");
-    imagen.classList.remove("rotate"); // Quita la clase 'rotate' para detener la animación de rotación
-    overlay.classList.remove("active"); // Ocultar la capa oculta
+    
+    // Opcional: Limpiar el src para liberar memoria o detener la descarga
+    // audio.removeAttribute('src'); 
+    // audio.load(); 
+    
+    // Actualizar interfaz visual
+    imagen.src = "https://c11.radioboss.fm/w/artwork/71.png"; 
+    imagen.classList.remove("rotate"); 
+    overlay.classList.remove("active"); 
     sound = false;
   }
 });
+
+// El resto de tu código permanece igual...
 
 function updateImage() {
   const image = document.getElementById('rbcloud_cover15531');
@@ -205,7 +227,7 @@ function updateImage() {
 }
 setInterval(updateImage, 10000);
 
-// Estilos CSS para la animación de rotación
+// Estilos CSS para la animación de rotación (se mantienen igual)
 var style = document.createElement('style');
 style.innerHTML = `
 .rotate {
@@ -214,18 +236,12 @@ style.innerHTML = `
   position: relative;
   animation: rotation 12s linear infinite;
   border-radius: 50%;
-
-
- border: 2px solid #2395DF; box-shadow: 8px 8px 2px rgba(0, 0, 0, 0.3);
-
+  border: 2px solid #2395DF; 
+  box-shadow: 8px 8px 2px rgba(0, 0, 0, 0.3);
 }
 @keyframes rotation {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 `;
 document.head.appendChild(style);
