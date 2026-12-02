@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Noticias BBC</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 1rem;
+      background: #f7f7f7;
+      max-width: 900px;
+      margin: auto;
+    }
+    .feed-item {
+      display: flex;
+      background: white;
+      border-radius: 1px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      overflow: hidden;
+      margin-bottom: 0.1rem;
+    }
+    .feed-item img {
+      width: 100px;
+      height: 100px;
+      object-fit: cover;
+      flex-shrink: 0;
+      background: #e9ecef;
+    }
+    .feed-content {
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .feed-date {
+      font-size: 0.58rem;
+      color: #888;
+      margin-bottom: 0.25rem;
+    }
+    .feed-title {
+      font-size: 0.8rem;
+      margin: 0 0 0.5rem;
+      color: #333;
+    }
+    .feed-description {
+      font-size: 0.7rem;
+      color: #666;
+      margin: 0;
+    }
+    .feed-link {
+      margin-top: 0.65rem;
+      color: #0077cc;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 0.7rem;
+    }
+    .feed-link:hover {
+      text-decoration: underline;
+    }
+
+  </style>
+</head>
+<body>
+
+  <div id="feed"></div>
+
+  <script>
+    const rssFeedUrl = "http://www.bbc.co.uk/mundo/index.xml";
+    const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssFeedUrl)}`;
+    const feedContainer = document.getElementById('feed');
+    const maxItems = 6;
+    const fallbackImage = 'news.jpg';
+
+    fetch(apiUrl)
+      .then(res => res.json())
+      .then(data => {
+        if (!Array.isArray(data.items) || data.items.length === 0) {
+          feedContainer.innerHTML = '<p>No hay noticias disponibles por el momento.</p>';
+          return;
+        }
+
+        // Ordenar de más reciente a más antigua y tomar solo 9
+        const latestItems = [...data.items]
+          .sort((a, b) => new Date(b.pubDate) - new Date(a.pubDate))
+          .slice(0, maxItems);
+
+        renderItems(latestItems);
+      })
+      .catch(error => {
+        console.error("Error al cargar el RSS:", error);
+        feedContainer.innerHTML = '<p>Error al cargar el feed RSS.</p>';
+      });
+
+    function renderItems(items) {
+      feedContainer.innerHTML = '';
+
+      items.forEach(item => {
+        const descHtml = item.description || '';
+        const imgMatch = descHtml.match(/<img[^>]+src=["'](.*?)["']/i);
+        const imageUrl = item.enclosure?.link || item.thumbnail || imgMatch?.[1] || fallbackImage;
+        const cleanText = descHtml.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+        const formattedDate = item.pubDate
+          ? new Date(item.pubDate).toLocaleDateString('es-ES', {
+              day: '2-digit',
+              month: 'short',
+              year: 'numeric'
+            })
+          : '';
+
+        const div = document.createElement('div');
+        div.className = 'feed-item';
+        div.innerHTML = `
+          <img src="${imageUrl}" alt="${item.title || 'Imagen'}" onerror="this.onerror=null;this.src='${fallbackImage}';">
+          <div class="feed-content">
+            ${formattedDate ? `<span class="feed-date">${formattedDate}</span>` : ''}
+            <h3 class="feed-title">${item.title}</h3>
+            <p class="feed-description">${cleanText.substring(0, 150)}${cleanText.length > 150 ? '...' : ''}</p>
+            <a class="feed-link" href="${item.link}" target="_blank" rel="noopener noreferrer">Leer más</a>
+          </div>
+        `;
+        feedContainer.appendChild(div);
+      });
+    }
+  </script>
+
+</body>
+</html>
