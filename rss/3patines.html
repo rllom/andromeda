@@ -57,7 +57,7 @@ img {
 </div>
 
     <audio id="audio" src="https://stream-285.surfernetwork.com/xws8wt6wz08uv?zt=eyJhbGciOiJIUzI1NiJ9.eyJzdHJlYW0iOiJ4d3M4d3Q2d3owOHV2IiwiaG9zdCI6InN0cmVhbS0yODUuc3VyZmVybmV0d29yay5jb20iLCJydHRsIjo1LCJqdGkiOiJNUEZDajgtcVFMeWJIT2gwMnQxeUx3IiwiaWF0IjoxNzk1NjU0MDE5LCJleHAiOjE3OTU2NTQwNzl9.fijvvEEKRNxJSfCMhkN9x_AYlloShs22w7qFVpkVeBQ" preload="none"></audio>
-    <img id="imagen" src="3patinesplay.jpg" width="500px" height="500px" alt="Imagen de reproducción" style="cursor: pointer;">
+    <img id="imagen" src="3patinesplay.jpg" width="100%" height="100%" alt="Imagen de reproducción" style="cursor: pointer;">
  
 <script>
 var audio = document.getElementById("audio");
@@ -86,10 +86,10 @@ imagen.addEventListener("click", function() {
     }
 
     // 3. Actualizar interfaz visual
-    imagen.src = "3patines2.jpg"; 
+    imagen.src = "tcorte.gif"; 
     imagen.setAttribute("id", "rbcloud_cover15531");
-    imagen.setAttribute("width", "500px");
-    imagen.setAttribute("height", "500px");
+    imagen.setAttribute("width", "100%");
+    imagen.setAttribute("height", "100%");
     overlay.classList.add("active"); 
     sound = true;
 
@@ -101,8 +101,8 @@ imagen.addEventListener("click", function() {
     // 4. Actualizar interfaz visual
     imagen.src = "3patinesplay.jpg"; 
     imagen.setAttribute("id", "imagen-reproduccion"); 
-    imagen.setAttribute("width", "500px");
-    imagen.setAttribute("height", "500px");
+    imagen.setAttribute("width", "100%");
+    imagen.setAttribute("height", "100%");
     overlay.classList.remove("active"); 
     sound = false;
   }

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Radio Andrómeda & Noticias</title>
+    <style>
+        /* Estilos Generales */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #ffff;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+
+        /* Contenedor Principal (Grid Layout) */
+        .main-container {
+            display: grid;
+            grid-template-columns: 1fr 0.85fr 1fr; 
+            gap: 20px;
+            max-width: 1800px;
+            margin: 0 auto;
+        }
+
+        /* Estilos Comunes para las tarjetas/secciones */
+        .section-left, .section-center, .section-right, .bottom-card {
+            background: #FFFFF;
+            padding: 5px;
+            border-radius: 8px;
+            box-shadow: 2 0px 5px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Contenedor Inferior dividido en 3 columnas parejas */
+        .section-bottom {
+            grid-column: 1 / -1; /* Ocupa todo el ancho del contenedor principal */
+            display: grid;
+            grid-template-columns: repeat(3, 1fr); /* 3 columnas iguales */
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        /* Estilos para los Iframes de noticias (RSS) */
+        .rss-iframe {
+            width: 100%;
+            border: 0px solid #ddd;
+            border-radius: 5px;
+            height: 1020px;
+            overflow: hidden;
+            background-color: #ffff;
+        }
+
+        /* Altura de los iframes en la sección inferior */
+        .section-bottom .rss-iframe {
+            height: 1020px;
+        }
+
+        /* Estilos específicos para el reproductor central */
+        .player-container {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        /* Estilo para los iconos */
+        .icon-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .icon-grid img {
+            width: 32px;
+            height: 32px;
+            object-fit: contain;
+            transition: transform 0.5s ease, box-shadow 0.3s ease;
+            border-radius: 10px;
+        }
+
+        /* Animación Hover para los iconos */
+        .icon-grid img:hover {
+            border-radius: 50%;
+            box-shadow: 0px 0px 10px 10px #0CD7C3;
+            transform: rotate(360deg);
+        }
+
+        /* Títulos de sección */
+        h3 {
+            border-bottom: 3px solid #0CD7C3;
+            padding-bottom: 5px;
+            margin-top: 0;
+            color: #333;
+            text-align: center;
+        }
+
+
+/* Configuración para el enlace dentro del h3 */
+h3 a {
+  color: inherit;          /* Toma el color #333 del h3 */
+  text-decoration: none;   /* Quita el subrayado azul por defecto */
+  transition: color 0.3s;  /* Suaviza el cambio de color al pasar el mouse */
+}
+
+/* Efecto opcional al pasar el cursor por encima */
+h3 a:hover {
+  color: #0CD7C3;          /* Cambia al color turquesa de tu borde */
+}
+
+
+        /* Responsive: Para pantallas pequeñas (Móviles/Tablets) */
+        @media (max-width: 1024px) {
+            .main-container,
+            .section-bottom {
+                grid-template-columns: 1fr; /* Una sola columna tanto arriba como abajo */
+            }
+            .section-left, .section-center, .section-right, .bottom-card {
+                width: 100%;
+                box-sizing: border-box;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-container">
+
+        <!-- SECCIÓN IZQUIERDA -->
+        <div class="section-left">
+            <h3>NOTICIAS</h3>
+            <iframe class="rss-iframe" src="elpais.html" scrolling="yes"></iframe>
+        </div>
+
+        <!-- SECCIÓN CENTRAL (Radio Andrómeda + Iconos) -->
+        <div class="section-center">
+            <h3><a href="https://www.radioandromeda.tk" target="_blank">((( RADIO ANDROMEDA )))</a></h3>
+            
+            <div class="player-container">
+                <iframe src="https://rllom.github.io/radioandromeda/lvplayer/vertical3.0.html" style="width:100%; max-width:400px; height:690px; margin:0px; border-radius:5px;" scrolling="no" frameborder="no"></iframe>
+            </div>
+
+            <!-- REJILLA DE ICONOS -->
+            <div class="icon-grid">
+                <!-- DAILY -->
+                <a href="https://www.banprogrupopromerica.com.ni/" target="_blank"><img src="https://i.postimg.cc/VLLb4QQJ/banpro.jpg" title="BANPRO"></a>
+                <a href="https://www1.disnorte-dissur.com.ni/" target="_blank"><img src="https://i.postimg.cc/LXD8Z5sN/dissur.jpg" title="Dissur"></a>
+                <a href="https://www.google.com/android/find?hl=es" target="_blank"><img src="https://i.postimg.cc/QNSFF49h/celu.jpg" title="Encontrar Mi Cel"></a>
+
+                <!-- DESCARGAS -->
+                <a href="https://openai.com/blog/chatgpt/" target="_blank"><img src="https://i.postimg.cc/XYBqDn2Y/Chat-GPT-Logo-PNG-1.jpg" title="ChatGPT"></a>
+                <a href="https://chat.deepseek.com" target="_blank"><img src="https://i.ibb.co/HT3mydnv/deepseek.jpg" title="DeepSeek"></a>
+                <a href="https://gemini.google.com/app" target="_blank"><img src="https://i.ibb.co/fYgNMwQ5/gemeni.jpg" title="Gemini"></a>
+                <a href="https://labs.google/fx/es/tools/flow" target="_blank"><img src="https://i.ibb.co/G402GXwf/babana2-0.jpg" title="Banana 2.0"></a>
+                <a href="https://claude.ai/" target="_blank"><img src="https://i.ibb.co/FLC86c53/Claude-AI.jpg" title="Claude AI"></a>
+                <a href="https://www.filehippo.com/es/" target="_blank"><img src="https://i.postimg.cc/htm41pjJ/filehippo.jpg" title="Filehippo"></a>
+                <a href="https://www.cinecalidad.re/" target="_blank"><img src="https://i.postimg.cc/hPjfTLTx/cinec.jpg" title="CineCalidad"></a>
+                <a href="https://pelispedia.mov/" target="_blank"><img src="https://i.postimg.cc/056NNksd/pelispedia.jpg" title="Pelispedia"></a>
+
+                <!-- GOOGLE -->
+                <a href="https://mail.yahoo.com/" target="_blank"><img src="https://i.postimg.cc/nr8frt40/yahoo.jpg" title="Yahoo Mail"></a>
+                <a href="https://mail.google.com/mail/" target="_blank"><img src="https://i.postimg.cc/c15sqVtg/gmail.jpg" title="GMAIL"></a>
+                <a href="https://keep.google.com/#home" target="_blank"><img src="https://i.postimg.cc/yYZCMWzt/keep.jpg" title="KEEP"></a>
+                <a href="https://drive.google.com/drive/my-drive" target="_blank"><img src="https://i.postimg.cc/brFY35kn/drive.jpg" title="DRIVE"></a>
+                <a href="https://translate.google.com/?hl=es" target="_blank"><img src="https://i.postimg.cc/sgKzcqzg/traductor.jpg" title="TRADUCTOR"></a>
+                <a href="https://www.youtube.com" target="_blank"><img src="https://i.postimg.cc/XqwSyDx3/ytube.jpg" title="YOUTUBE"></a>
+                <a href="https://play.google.com/store?hl=es&tab=w8" target="_blank"><img src="https://i.postimg.cc/Bvs3c3ky/gplay.jpg" title="GPLAY"></a>
+                <a href="https://maps.google.com/" target="_blank"><img src="https://i.postimg.cc/8PJTTtLy/gmap.jpg" title="GMAP"></a>
+
+                <!-- SHORTRL -->
+                <a href="https://bitly.com" target="_blank"><img src="https://i.postimg.cc/1tQ8qbr5/bitly.jpg" title="BITLY"></a>
+                <a href="https://goo.su/" target="_blank"><img src="https://i.postimg.cc/t4FyxJSW/goo-su.jpg" title="Goo.su"></a>
+
+                <!-- UPLOAD -->
+                <a href="https://onedrive.live.com/" target="_blank"><img src="https://i.postimg.cc/tJn8Gv8W/onedrive.jpg" title="OneDrive"></a>
+                <a href="https://www.dropbox.com" target="_blank"><img src="https://i.postimg.cc/QN6M8FwM/dropbox.jpg" title="Dropbox"></a>
+                <a href="https://www.opendrive.com" target="_blank"><img src="https://i.postimg.cc/ryvw0By6/opendrive.jpg" title="OpenDrive"></a>
+                <a href="https://mega.nz" target="_blank"><img src="https://i.postimg.cc/0QBh31X9/mega.jpg" title="Mega"></a>
+                <a href="http://www.mediafire.com" target="_blank"><img src="https://i.postimg.cc/SsswDxrZ/mediafire.png" title="Mediafire"></a>
+                <a href="https://kustod.io/" target="_blank"><img src="https://i.postimg.cc/8zdQC3cb/kustod.jpg" title="Kustod.io"></a>
+                <a href="https://www.1024tera.com/" target="_blank"><img src="https://i.postimg.cc/ZqD30gfW/Terabox.jpg" title="Terabox"></a>
+                <a href="https://imgbb.com/" target="_blank"><img src="https://i.postimg.cc/FRCQ4Lz5/imgbb.jpg" title="ImgBB"></a>
+                <a href="https://postimages.org/" target="_blank"><img src="https://i.postimg.cc/8kWD0DrZ/postimages.png" title="Postimages"></a>
+                <a href="https://imgbox.com/" target="_blank"><img src="https://i.postimg.cc/L5qF68gq/imgbox.jpg" title="imgbox"></a>
+
+                <!-- MY WEBSITES -->
+                <a href="https://www.radioboss.fm/whmcs/clientarea.php" target="_blank"><img src="https://i.postimg.cc/7ZNHRb3D/radiobossfm.jpg" title="Radiobossfm Client Area"></a>
+                <a href="https://c11.radioboss.fm/#main" target="_blank"><img src="https://i.postimg.cc/cJ9ssjkb/radiobossfm2.jpg" title="RadioBoss Cloud"></a>
+                <a href="https://www.blogger.com/" target="_blank"><img src="https://i.postimg.cc/9MYrt1LP/blogger.png" title="BLOGGER"></a>
+                <a href="https://github.com/" target="_blank"><img src="https://i.postimg.cc/yxWsgTt8/github.jpg" title="GitHub"></a>
+                <a href="https://www.inwx.de/es" target="_blank"><img src="https://i.postimg.cc/J0WwLDBP/inwx.png" width="32px" height="32px" title="INWX"></a>
+                <a href="https://pastebin.com/" target="_blank"><img src="https://i.postimg.cc/DmVHvdKD/pasebin.jpg" title="Pastebin"></a>
+                <a href="https://www.androidcreator.com/es/" target="_blank"><img src="https://i.postimg.cc/xTxN4xnt/android.jpg" title="AndriodCreator"></a>
+                <a href="https://ca.billboard.com/charts/hot-100" target="_blank"><img src="https://i.postimg.cc/VNMS5zMV/billboard.jpg" title="Top100 Billboard"></a>
+
+                <!-- REDES -->
+                <a href="https://web.whatsapp.com/es" target="_blank"><img src="https://i.postimg.cc/5tRVcz6c/whatsaap.jpg" title="Whatsapp Web"></a>
+                <a href="https://www.facebook.com" target="_blank"><img src="https://i.postimg.cc/GhVhDZcw/fb.jpg" title="Facebook"></a>
+                <a href="https://www.instagram.com/" target="_blank"><img src="https://i.postimg.cc/zDM12K4T/instagram.jpg" title="Instagram"></a>
+                <a href="https://www.tiktok.com/@rllom" target="_blank"><img src="https://i.postimg.cc/28Qrq3Xv/tiktok.jpg" title="TikTok"></a>
+                <a href="https://www.blindworlds.com" target="_blank"><img src="https://i.postimg.cc/C5MdvD23/blindworld.jpg" title="BlindWorld"></a>
+                <a href="https://imgur.com//" target="_blank"><img src="https://i.postimg.cc/sxtdBC5T/imgur.jpg" title="Imgur"></a>
+                <a href="https://www.pinterest.es/" target="_blank"><img src="https://i.postimg.cc/fRsW5Y0B/printerest.jpg" title="Pinterest"></a>
+                <a href="https://x.com/home" target="_blank"><img src="https://i.postimg.cc/1tVZyzq8/X.png" title="X"></a>
+                <a href="https://web.telegram.org/#/im" target="_blank"><img src="https://i.postimg.cc/05J8sVYV/telegram.jpg" title="Telegram"></a>
+            </div>
+        </div>
+
+        <!-- SECCIÓN DERECHA -->
+        <div class="section-right">
+            <h3>NOTICIAS</h3>
+            <iframe class="rss-iframe" src="bbc.html" scrolling="yes"></iframe>
+        </div>
+
+        <!-- SECCIÓN DEBAJO (Dividida en 3 columnas parejas) -->
+        <div class="section-bottom">
+            
+            <!-- Columna Inferior 1 -->
+            <div class="bottom-card">
+                <h3>MINSA</h3>
+                <iframe class="rss-iframe" src="https://rllom.github.io/HeroPlayer/silaislink.html" scrolling="yes"  style="width:100%; height:750px; margin:0px;"></iframe>
+            </div>
+
+            <!-- Columna Inferior 2 -->
+            <div class="bottom-card">
+                <h3>NOTICIAS</h3>
+                <iframe class="rss-iframe" src="elmundo.html" scrolling="yes"></iframe>
+            </div>
+           
+
+            <!-- Columna Inferior 3 -->
+            <div class="bottom-card">
+                  <h3>3 Patines</h3>
+                <iframe class="rss-iframe" src="3patines.html" scrolling="yes" style="width:100%; height:500px; margin:0px;"></iframe>
+            </div>
+
+         </div>
+    </div>
+
+</body>
+</html>
