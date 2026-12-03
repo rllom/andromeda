@@ -96,6 +96,20 @@
             text-align: center;
         }
 
+
+/* Configuración para el enlace dentro del h3 */
+h3 a {
+  color: inherit;          /* Toma el color #333 del h3 */
+  text-decoration: none;   /* Quita el subrayado azul por defecto */
+  transition: color 0.3s;  /* Suaviza el cambio de color al pasar el mouse */
+}
+
+/* Efecto opcional al pasar el cursor por encima */
+h3 a:hover {
+  color: #0CD7C3;          /* Cambia al color turquesa de tu borde */
+}
+
+
         /* Responsive: Para pantallas pequeñas (Móviles/Tablets) */
         @media (max-width: 1024px) {
             .main-container,
@@ -121,7 +135,7 @@
 
         <!-- SECCIÓN CENTRAL (Radio Andrómeda + Iconos) -->
         <div class="section-center">
-            <h3>((( RADIO ANDROMEDA )))</h3>
+            <h3><a href="https://www.radioandromeda.tk" target="_blank">((( RADIO ANDROMEDA )))</a></h3>
             
             <div class="player-container">
                 <iframe src="https://rllom.github.io/radioandromeda/lvplayer/vertical3.0.html" style="width:100%; max-width:400px; height:690px; margin:0px; border-radius:5px;" scrolling="no" frameborder="no"></iframe>
