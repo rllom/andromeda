@@ -11,7 +11,7 @@
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background-color: #ffff;
             margin: 0;
-            padding: 20px;
+            padding: 2px 20px 20px 20px;
             color: #333;
         }
 
@@ -19,7 +19,7 @@
         .main-container {
             display: grid;
             grid-template-columns: 1fr 0.85fr 1fr; 
-            gap: 20px;
+            gap: 2px;
             max-width: 1800px;
             margin: 0 auto;
         }
@@ -39,8 +39,8 @@
             grid-column: 1 / -1; /* Ocupa todo el ancho del contenedor principal */
             display: grid;
             grid-template-columns: repeat(3, 1fr); /* 3 columnas iguales */
-            gap: 20px;
-            margin-top: 20px;
+            gap: 2px;
+            margin-top: 2px;
         }
 
         /* Estilos para los Iframes de noticias (RSS) */
@@ -91,25 +91,24 @@
         /* Títulos de sección */
         h3 {
             border-bottom: 3px solid #0CD7C3;
-            padding-bottom: 5px;
+            padding-bottom: 2px;
             margin-top: 0;
+            margin-bottom: 4px; /* Reduce la separación entre el título h3 y el contenido de cada sección */
             color: #333;
             text-align: center;
         }
 
+        /* Configuración para el enlace dentro del h3 */
+        h3 a {
+            color: inherit;          /* Toma el color #333 del h3 */
+            text-decoration: none;   /* Quita el subrayado azul por defecto */
+            transition: color 0.3s;  /* Suaviza el cambio de color al pasar el mouse */
+        }
 
-/* Configuración para el enlace dentro del h3 */
-h3 a {
-  color: inherit;          /* Toma el color #333 del h3 */
-  text-decoration: none;   /* Quita el subrayado azul por defecto */
-  transition: color 0.3s;  /* Suaviza el cambio de color al pasar el mouse */
-}
-
-/* Efecto opcional al pasar el cursor por encima */
-h3 a:hover {
-  color: #0CD7C3;          /* Cambia al color turquesa de tu borde */
-}
-
+        /* Efecto opcional al pasar el cursor por encima */
+        h3 a:hover {
+            color: #0CD7C3;          /* Cambia al color turquesa de tu borde */
+        }
 
         /* Responsive: Para pantallas pequeñas (Móviles/Tablets) */
         @media (max-width: 1024px) {
@@ -184,7 +183,7 @@ h3 a:hover {
                 <a href="https://imgbb.com/" target="_blank"><img src="https://i.postimg.cc/FRCQ4Lz5/imgbb.jpg" title="ImgBB"></a>
                 <a href="https://postimages.org/" target="_blank"><img src="https://i.postimg.cc/8kWD0DrZ/postimages.png" title="Postimages"></a>
                 <a href="https://imgbox.com/" target="_blank"><img src="https://i.postimg.cc/L5qF68gq/imgbox.jpg" title="imgbox"></a>
-
+e
                 <!-- MY WEBSITES -->
                 <a href="https://www.radioboss.fm/whmcs/clientarea.php" target="_blank"><img src="https://i.postimg.cc/7ZNHRb3D/radiobossfm.jpg" title="Radiobossfm Client Area"></a>
                 <a href="https://c11.radioboss.fm/#main" target="_blank"><img src="https://i.postimg.cc/cJ9ssjkb/radiobossfm2.jpg" title="RadioBoss Cloud"></a>
